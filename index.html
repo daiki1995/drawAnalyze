@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Draw Analyze</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Draw Analyze</h1>
+    <p>MTG デッキの引きムラを検証</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>デッキインポート</h2>
+      <p class="help">1行目が「デッキ」から始まるリストを貼り付けてください。サイドボードは「サイドボード」以降に記載します。</p>
+      <textarea id="deckInput" rows="12" placeholder="デッキ\n4 カード名 (SET) 123\n...\n\nサイドボード\n1 カード名 (SET) 123"></textarea>
+      <div class="row">
+        <button id="importBtn" class="primary">デッキを読み取り</button>
+        <span id="importStatus" class="status"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>タグ管理</h2>
+      <div class="row">
+        <input id="newTagInput" type="text" placeholder="新しいタグ名" />
+        <button id="addTagBtn">タグ追加</button>
+      </div>
+      <div id="tagList" class="tag-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>メインデッキ</h2>
+        <span class="count-pill">合計: <strong id="mainDeckTotal">0</strong>枚</span>
+      </div>
+      <div id="mainDeckList" class="table"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>サイドボード</h2>
+        <span class="count-pill">合計: <strong id="sideboardTotal">0</strong>枚</span>
+      </div>
+      <div id="sideboardList" class="table"></div>
+    </section>
+
+    <section class="card">
+      <h2>1000回シミュレーション</h2>
+      <div class="row">
+        <label>初手枚数 <input id="handSize" type="number" min="1" max="10" value="7" /></label>
+        <label>追加ドロー枚数 <input id="drawCount" type="number" min="0" max="20" value="3" /></label>
+        <button id="simulateBtn" class="primary">シミュレーション実行</button>
+      </div>
+      <div id="simResult" class="sim-result"></div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 Draw Analyze</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
